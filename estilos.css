@@ -1,0 +1,389 @@
+/* Importamos la fuente retro estilo consola portátil */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: 'Press Start 2P', monospace;
+  background-color: #1f242d;
+  color: #222;
+  overflow: hidden;
+}
+
+/* =====================================================================
+   CONTENEDOR PRINCIPAL (3 Columnas al 100% de altura)
+   ===================================================================== */
+.pantalla-juego {
+  display: grid;
+  grid-template-columns: 310px 1fr 310px;
+  gap: 16px;
+  height: 100vh;
+  width: 100vw;
+  padding: 16px;
+  background-color: #d8d8d0;
+  border: 6px solid #111;
+}
+
+/* =====================================================================
+   COLUMNAS LATERALES: JUGADOR 1 Y JUGADOR 2
+   ===================================================================== */
+.panel-jugador {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-top: 30px;
+}
+
+.cabecera-jugador {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Círculos J1 y J2 */
+.circulo-jugador {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 4px solid #2b2b2b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  color: #fff;
+  text-shadow: 2px 2px 0 #000;
+  flex-shrink: 0;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.color-j1 { background-color: #2962ff; }
+.color-j2 { background-color: #d50000; }
+
+/* Tarjeta con nombre, tipo y golpes del Pokémon activo */
+.tarjeta-info-pokemon {
+  flex: 1;
+  background-color: #f8f8f0;
+  border: 4px solid #2b2b2b;
+  border-radius: 10px 4px 10px 4px;
+  padding: 14px 10px;
+  text-align: center;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.titulo-pokemon {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #111;
+}
+
+.subtitulo-tipo {
+  font-size: 9px;
+  color: #444;
+}
+
+.subtitulo-golpes {
+  font-size: 8px;
+  color: #666;
+  border-top: 2px dashed #ccc;
+  padding-top: 6px;
+}
+
+/* Botones de los 3 Pokémon de cada equipo */
+.lista-equipo {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.ficha-pokemon {
+  width: 64px;
+  height: 64px;
+  background-color: #e0e0d8;
+  border: 4px solid #2b2b2b;
+  border-radius: 8px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+  transition: transform 0.1s;
+}
+
+.ficha-pokemon:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.ficha-pokemon.activo {
+  background-color: #a8e6a3;
+  border-color: #2e7d32;
+}
+
+.ficha-pokemon.debilitado {
+  background-color: #f59b9b;
+  border-color: #b71c1c;
+  text-decoration: line-through;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* =====================================================================
+   COLUMNA CENTRAL: PANTALLA DE BATALLA
+   ===================================================================== */
+.pantalla-pantalla {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 5px solid #2b2b2b;
+  border-radius: 12px;
+  padding: 16px 24px;
+  background: linear-gradient(
+    to bottom,
+    #78c8f0 0%,
+    #b8e8f8 48%,
+    #70c850 48%,
+    #58a838 100%
+  );
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+.cabecera-pantalla {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.titulo-pantalla {
+  font-size: 18px;
+  letter-spacing: 3px;
+  color: #111;
+  text-shadow: 2px 2px 0 #fff;
+}
+
+.banner-turno {
+  font-size: 11px;
+  color: #fff;
+  background-color: #333;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 3px solid #111;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.turno-j1 { background-color: #2962ff; }
+.turno-j2 { background-color: #d50000; }
+
+/* Zona de combate J1 vs J2 */
+.zona-combate {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  padding: 10px 0;
+}
+
+.lado-combatiente {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.centro-vs {
+  font-size: 26px;
+  font-weight: bold;
+  color: #111;
+  text-shadow: 3px 3px 0 #fff;
+  padding: 0 8px;
+}
+
+/* Recuadro y plataforma del Sprite */
+.escenario-imagen {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  background-color: rgba(255, 255, 255, 0.35);
+  border: 4px solid #2b2b2b;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.plataforma-suelo {
+  position: absolute;
+  bottom: 10px;
+  width: 110px;
+  height: 26px;
+  background-color: rgba(45, 95, 30, 0.45);
+  border: 2px solid rgba(35, 75, 20, 0.5);
+  border-radius: 50%;
+}
+
+.imagen-pokemon {
+  position: relative;
+  z-index: 2;
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* Barra de vida */
+.texto-hp {
+  font-size: 11px;
+  background-color: #f8f8f0;
+  padding: 4px 10px;
+  border: 2px solid #2b2b2b;
+  border-radius: 6px;
+}
+
+.fondo-barra-vida {
+  width: 100%;
+  height: 16px;
+  background-color: #444;
+  border: 3px solid #2b2b2b;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.relleno-vida {
+  height: 100%;
+  background-color: #48c058;
+  transition: width 0.4s ease, background-color 0.3s ease;
+}
+
+/* Cuadrícula de los 4 ataques (2x2) */
+.cuadricula-ataques {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.boton-ataque {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  background-color: #f8f8f0;
+  border: 3px solid #2b2b2b;
+  border-radius: 6px;
+  padding: 10px 6px;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+  transition: transform 0.1s, background-color 0.15s;
+}
+
+.boton-ataque:hover:not(:disabled) {
+  background-color: #fff;
+  transform: translateY(-2px);
+}
+
+.boton-ataque:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: #dcdcd4;
+}
+
+/* Parte del responsive*/
+@media (max-width: 1100px) {
+  html, body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .pantalla-juego {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    height: auto;
+    min-height: 100vh;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  /* Ponemos la pantalla de batalla arriba ocupando todo el ancho */
+  .pantalla-pantalla {
+    grid-column: 1 / -1;
+    order: -1;
+    padding: 14px 16px;
+  }
+
+  /* Compactamos los paneles laterales que quedan debajo */
+  .panel-jugador {
+    padding-top: 6px;
+    gap: 12px;
+  }
+
+  .circulo-jugador {
+    width: 44px;
+    height: 44px;
+    font-size: 11px;
+  }
+
+  .ficha-pokemon {
+    width: 50px;
+    height: 50px;
+    font-size: 12px;
+  }
+
+  .escenario-imagen {
+    width: 115px;
+    height: 115px;
+  }
+
+  .imagen-pokemon {
+    width: 90px;
+    height: 90px;
+  }
+
+  .plataforma-suelo {
+    width: 90px;
+    height: 20px;
+  }
+
+  .centro-vs {
+    font-size: 18px;
+    padding: 0 4px;
+  }
+
+  .boton-ataque {
+    font-size: 8px;
+    padding: 8px 4px;
+  }
+}
+
+/* Ajuste extra si estrechas la ventana todavía más (tipo móvil) */
+@media (max-width: 620px) {
+  .pantalla-juego {
+    grid-template-columns: 1fr;
+  }
+
+  .zona-combate {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .lado-combatiente {
+    width: 100%;
+  }
+}

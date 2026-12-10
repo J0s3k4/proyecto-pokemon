@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <title>Login - pokemon</title>
+</head>
+<body>
+    <div class="tarjeta-login">
+        <h2>Arena Pokémon</h2>
+        <input type="text" id="input-usuario" placeholder="Usuario (joseca o paco)" >
+        <input type="password" id="input-contrasena" placeholder="Lo mismo" >
+        <button onclick="iniciarSesion()" >Entrar</button>
+        <p id="error-login" style="color: red; margin: 0; font-size: 14px;"></p>
+    </div>
+
+    <script>
+        const urlSupabase = "https://utixttdyiiofbescqsav.supabase.co"
+        const clavePublicaSupabase = "sb_publishable_I4Hvme-_cGcgyrGwML6Mfw_zJf8Ct5o";
+        const clienteSupabase = supabase.createClient(
+  urlSupabase,
+  clavePublicaSupabase,
+);
+
+        async function iniciarSesion() {
+            const usuarioInput = document.getElementById("input-usuario").value.trim();
+            const contrasenaInput = document.getElementById("input-contrasena").value.trim();
+            const textoError = document.getElementById("error-login");
+
+            // esta linea solo era para comprobar que estaba bien, porque no encontraba un fallo
+            // textoError.textContent = "Comprobando...";
+
+            // aqui uso await porque al parecer es recomendable darle un tiempo de espera a que 
+            // la app vaya y vuelve de supabase con la información necesaria
+            const { data, error } = await clienteSupabase
+                .from("usuarios") // selecciono la tabla usuarios
+                .select("*") // lo pillo todo (solo hay dos campos, no pasa nada)
+                .eq("usuario", usuarioInput) // filtro donde la columna "usuario" coincida con lo escrito
+                .eq("contrasena", contrasenaInput); //lo mismo pero con contraseña
+
+            // He puesto esta parta porque al parecer hace unos días se cayó supabase o por lo menos a mi no me cargaba
+            // El caso es que no sabía de donde provenía el error hasta que me percaté. 
+            if (error) {
+                console.error("Error de Supabase:", error);
+                textoError.textContent = "Error al conectar con Supabase: " + error.message;
+                return;
+            }
+
+            // Esto simplemente me dice que si hay algo en data (damos por hecho que es usuario y contraseña)
+            // pues me abre sesión con el usuario que he puesto y me redirige a index.html que es 
+            // donde está el juego
+            if (data.length > 0) {
+                sessionStorage.setItem("usuarioLogueado", usuarioInput);
+                window.location.href = "juego.html";
+            } else {
+                textoError.textContent = "Revisa el usuario o la contraseña.";
+            }
+        }
+    </script>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f1f5f9;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        .tarjeta-login{
+            background-color: #ffffff;
+            padding: 30px 26px;
+            border: 3px solid #1e293b;
+            border-radius: 15px;
+            box-shadow: 6px 6px 0px #1e293b;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 310px;
+        }
+
+        .tarjeta-login h2{
+            margin: 0 0 5px 0;
+            color: #1e293b;
+            font-size: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        .tarjeta-login input{
+            padding: 10px 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .tarjeta-login input:focus{
+            border-color: #165bc8;
+            box-shadow: 0px 0px 6px #055ce9;
+        }
+
+        .tarjeta-login button{
+            padding: 10px;
+            margin-top: 5px;
+            background-color: #ef4444;
+            color: #ffffff;
+            border: 2px solid #1e293b;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #1e293b;
+            transition: transform 0.1s, background-color 0.2s;
+        }
+
+        .tarjeta-login button:hover {
+            background-color: #dc2626;
+        }
+    </style>
+</body>
+</html>

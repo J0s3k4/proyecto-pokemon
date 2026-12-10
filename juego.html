@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="main.js" defer></script>
+    <title>Batalla Pokémon Simple</title>
+</head>
+<body>
+
+    <div class="pantalla-juego">
+        
+        <!-- ========================
+             COLUMNA IZQUIERDA: JUGADOR 1
+             ========================= -->
+        <aside class="panel-jugador panel-izquierdo">
+            <div class="cabecera-jugador">
+                <div class="circulo-jugador color-j1">J1</div>
+                <div class="tarjeta-info-pokemon">
+                    <h2 id="nombre-tarjeta-j1" class="titulo-pokemon">---</h2>
+                    <!-- Coincide con document.getElementById("tipo-info-j1") de tu JS -->
+                    <p id="tipo-info-j1" class="subtitulo-tipo">Tipo: ---</p>
+                    <p class="subtitulo-golpes">Golpes: <span id="golpes-j1">0</span>/3</p>
+                </div>
+            </div>
+
+            <!-- Contenedor para las 3 fichas del equipo 1 -->
+            <div id="equipo-j1" class="lista-equipo"></div>
+        </aside>
+
+        <!-- =========================
+             COLUMNA CENTRAL: PANTALLA 
+             =========================== -->
+        <main class="pantalla-pantalla">
+
+            <header class="cabecera-pantalla">
+                <h1 class="titulo-pantalla">PANTALLA</h1>
+                <div id="cartel-turno" class="banner-turno">Cargando arena...</div>
+            </header>
+                        
+            <!-- Corregido <seccion> por <section> -->
+            <section class="zona-combate">
+
+                <!-- Pokémon del J1 -->
+                <div class="lado-combatiente">
+                    <div class="escenario-imagen">
+                        <div class="plataforma-suelo"></div>
+                        <img id="imagen-j1" class="imagen-pokemon" src="" alt="Pokémon J1"/>
+                    </div>
+
+                    <div id="texto-vida-j1" class="texto-hp">HP: --/--</div>
+                    
+                    <div class="fondo-barra-vida">
+                        <div id="relleno-vida-j1" class="relleno-vida" style="width: 100%"></div>
+                    </div>
+
+                    <div id="ataques-j1" class="cuadricula-ataques"></div>
+                </div>
+
+                <!-- Separador VS -->
+                <div class="centro-vs">VS</div>
+
+                <!-- Pokémon del J2 -->
+                <div class="lado-combatiente">
+                    <div class="escenario-imagen">
+                        <div class="plataforma-suelo"></div>
+                        <img id="imagen-j2" class="imagen-pokemon" src="" alt="Pokémon J2"/>
+                    </div>
+
+                    <div id="texto-vida-j2" class="texto-hp">HP: --/--</div>
+                    
+                    <div class="fondo-barra-vida">
+                        <div id="relleno-vida-j2" class="relleno-vida" style="width: 100%"></div>
+                    </div>
+
+                    <div id="ataques-j2" class="cuadricula-ataques"></div>
+                </div>
+
+            </section>
+
+            <!-- Añadido el cuadro de narración que busca tu JS con getElementById("texto-batalla") -->
+            <footer class="caja-dialogo">
+                <p id="texto-batalla">Cargando combate...</p>
+            </footer>
+
+        </main>
+
+        <!-- =====================================
+             COLUMNA DERECHA: JUGADOR 2
+             ================================== -->
+        <aside class="panel-jugador panel-derecho">
+            <div class="cabecera-jugador">
+                <div class="tarjeta-info-pokemon">
+                    <!-- IDs corregidos a -j2 para que no pisen al Jugador 1 -->
+                    <h2 id="nombre-tarjeta-j2" class="titulo-pokemon">---</h2>
+                    <!-- Coincide con document.getElementById("tipo-tarjeta-j2") de tu JS -->
+                    <p id="tipo-tarjeta-j2" class="subtitulo-tipo">Tipo: ---</p>
+                    <p class="subtitulo-golpes">Golpes: <span id="golpes-j2">0</span>/3</p>
+                </div>
+                <div class="circulo-jugador color-j2">J2</div>
+            </div>
+
+            <!-- Contenedor para las 3 fichas del equipo 2 -->
+            <div id="equipo-j2" class="lista-equipo"></div>
+        </aside>
+
+    </div>
+
+</body>
+</html>
